@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banker's Algorithm Simulator</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ INTRO / LOADING SCREEN ============ -->
+  <div id="splash" aria-hidden="true">
+    <div class="splash-brand">
+      <img class="splash-logo" src="logo.svg" alt="">
+      <h1 class="splash-title">Banker’s Algorithm<br>Simulator</h1>
+    </div>
+    <div class="loader"><span></span></div>
+  </div>
+
+  <!-- ============ START PAGE ============ -->
+  <div id="setup" class="setup hidden">
+    <button id="btn-info2" class="info-btn setup-info" type="button" aria-label="Open the tutorial" title="Tutorial (English / Tagalog)">i</button>
+    <div class="card setup-card" id="setup-card">
+      <div class="su-left">
+        <img class="setup-logo" src="logo.svg" alt="" width="84" height="84">
+        <h2>Set up your system</h2>
+        <p class="setup-sub">Choose how many processes and resources you have, then type the total of each resource. Press Start and the Process Table is built for you.</p>
+
+      </div>
+      <div class="su-right">
+        <div class="su-row" id="su-row">
+          <label class="field"><span>Processes</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-size="n" data-d="-1" aria-label="Remove a process">−</button>
+              <input id="su-n" class="cell" type="text" inputmode="numeric" maxlength="2" value="4" aria-label="Number of processes (1 to 10)">
+              <button type="button" class="step-btn" data-size="n" data-d="1" aria-label="Add a process">+</button>
+            </div></label>
+          <label class="field"><span>Resources</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-size="m" data-d="-1" aria-label="Remove a resource">−</button>
+              <input id="su-m" class="cell" type="text" inputmode="numeric" maxlength="2" value="3" aria-label="Number of resources (1 to 6)">
+              <button type="button" class="step-btn" data-size="m" data-d="1" aria-label="Add a resource">+</button>
+            </div></label>
+        </div>
+        <p class="su-label">Total instances of each resource</p>
+        <div id="su-totals" class="group su-totals"></div>
+        <p id="su-summary" class="su-summary"></p>
+        <div class="su-actions">
+          <button id="btn-start" class="btn btn-navy btn-start" type="button" disabled>Start →</button>
+          <button id="btn-su-example" class="btn btn-ghost" type="button">Load example</button>
+        </div>
+        <p id="su-hint" class="su-hint">Type the total of every resource to continue.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MAIN APP ============ -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="" width="96" height="96">
+        <div class="brand-text">
+          <span class="brand-main">Banker’s Algorithm</span>
+          <span class="brand-sub">Simulator</span>
+        </div>
+      </div>
+      <div class="top-actions" id="top-actions">
+        <button id="btn-setup" class="btn btn-ghost" type="button">← Edit setup</button>
+        <button id="btn-example" class="btn btn-ghost" type="button">Load example</button>
+        <button id="btn-random" class="btn btn-ghost" type="button">Random</button>
+        <button id="btn-reset" class="btn btn-reset" type="button">Reset Data</button>
+        <button id="btn-info" class="info-btn" type="button" aria-label="Open the tutorial" title="Tutorial (English / Tagalog)">i</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <div class="stack">
+      <!-- STEP 1 -->
+      <section class="card" id="sec-step1" aria-labelledby="h-step1">
+        <p class="eyebrow">STEP 1</p>
+        <h2 id="h-step1">System Startup</h2>
+        <div class="startup">
+          <label class="field">
+            <span>Processes</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-size="n" data-d="-1" aria-label="Remove a process">−</button>
+              <input id="in-n" class="cell" type="text" inputmode="numeric" maxlength="2" value="4" aria-label="Number of processes (1 to 10)">
+              <button type="button" class="step-btn" data-size="n" data-d="1" aria-label="Add a process">+</button>
+            </div>
+          </label>
+          <label class="field">
+            <span>Resources</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-size="m" data-d="-1" aria-label="Remove a resource">−</button>
+              <input id="in-m" class="cell" type="text" inputmode="numeric" maxlength="2" value="3" aria-label="Number of resources (1 to 6)">
+              <button type="button" class="step-btn" data-size="m" data-d="1" aria-label="Add a resource">+</button>
+            </div>
+          </label>
+          <div class="divider"></div>
+          <div class="group-wrap">
+            <span>Total Resources</span>
+            <div id="totals" class="group"></div>
+          </div>
+          <div class="divider"></div>
+          <div class="calculated-summary">
+            <div class="group-wrap">
+              <span>Total Allocation</span>
+              <div id="total-allocation" class="group"></div>
+            </div>
+            <div class="group-wrap">
+              <span>Available</span>
+              <div id="available" class="group"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="card" id="sec-step2" aria-labelledby="h-step2">
+        <p class="eyebrow">STEP 2</p>
+        <h2 id="h-step2">Process Table</h2>
+        <div class="table-scroll">
+          <div id="matrix" class="matrix"></div>
+        </div>
+      </section>
+
+      </div>
+      <div class="stack">
+      <!-- STEP 3 -->
+      <section class="card" id="sec-step3" aria-labelledby="h-step3">
+        <p class="eyebrow">STEP 3</p>
+        <h2 id="h-step3">Actions</h2>
+        <div class="request">
+          <label class="field field-req">
+            <span>Request</span>
+            <div class="select-wrap">
+              <select id="req-process" class="cell select" aria-label="Requesting process"></select>
+            </div>
+          </label>
+          <div id="req-values" class="group"></div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-check" class="btn btn-green" type="button">Check Safe State</button>
+          <button id="btn-submit" class="btn btn-navy" type="button">Submit a request</button>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="card" id="sec-result" aria-labelledby="h-result" aria-live="polite">
+        <p class="eyebrow">Result</p>
+        <h2 id="h-result">Safety Check</h2>
+        <div id="result">
+          <p class="hint">Fill in the table, then press “Check Safe State” or submit a request. After that, press Summary, Step table or Matrices to open it in a tab.</p>
+        </div>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- result tab: result on the left, explanation on the right (built by script.js) -->
+  <div id="rpanel" class="rpanel hidden" aria-live="polite"></div>
+
+  <!-- tutorial (built by script.js) -->
+  <div id="spot" class="spot hidden" aria-hidden="true"><div class="sh t"></div><div class="sh b"></div><div class="sh l"></div><div class="sh r"></div><div class="ring"></div></div>
+  <div id="tour" class="tour hidden" role="dialog" aria-modal="true" aria-labelledby="tour-title"></div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px;font-family:sans-serif">Please enable JavaScript to use the simulator.</p></noscript>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

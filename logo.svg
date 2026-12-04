@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190" role="img" aria-label="Banker's Algorithm Simulator logo">
+  <rect width="190" height="190" rx="48" fill="#f6d86b"/>
+  <polygon points="33,63 95,32 157,63" fill="#5a4710"/>
+  <rect x="47" y="77" width="22" height="58" rx="6" fill="#fffaf0"/>
+  <rect x="84" y="77" width="22" height="58" rx="6" fill="#fffaf0"/>
+  <rect x="121" y="77" width="22" height="58" rx="6" fill="#fffaf0"/>
+  <rect x="33" y="142" width="104" height="14" rx="7" fill="#5a4710"/>
+  <circle cx="152" cy="152" r="29" fill="#5f9a6e"/>
+  <path d="M137 153 L147 163 L167 142" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
